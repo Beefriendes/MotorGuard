@@ -1,0 +1,22 @@
+[
+  {
+    "file": "MotorGuard_A2_R35e_candidate_2026-12-24.zip",
+    "sha256": "cf230f4e66f5e49246b21c7f961392e5e5ec4519c43ff0b8fdb7c62901d967a0"
+  },
+  {
+    "file": "MotorGuard_A2_R35e_Y1_Candidate_2026-12-25.zip",
+    "sha256": "13331ff429995349e9a1a2de00ca2b7406266d489bf74baf0a47630cbed9b76d"
+  },
+  {
+    "file": "MVP_H6b_LIVE_20261225.log",
+    "sha256": "a731bc357e102e35d541803e4c759eeb17d172c39b37900e78a9df45c7c9c6a2"
+  },
+  {
+    "file": "MVP_H6b_VIB_20261225.log",
+    "sha256": "5f3f503ac90ea84e52288ea837aacc5af31c97400c6e6374f43dce14de46bfbe"
+  },
+  {
+    "file": "MVP_H6b_VIB2_20261225.log",
+    "sha256": "40c171322f369bfd4313a026f862c5ad5f304a2f2c42329b3a830980db1e8c15"
+  }
+]

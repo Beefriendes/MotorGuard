@@ -1,0 +1,70 @@
+--- /workspace/scratch/21a8104ca67f/audit/r48/MotorGuard_BoardA_R4.8-candidate_2026-12-25/BoardA_A2_R48/BoardA_A2_R48.ino	2026-12-25 02:01:25.000000000 +0800
++++ /workspace/scratch/21a8104ca67f/phase7/MotorGuard_TinyML_v0.1_SHADOW/BoardA_A2_R48_TinyML/BoardA_A2_R48_TinyML.ino	2026-12-25 02:57:19.757593055 +0800
+@@ -37,6 +37,7 @@
+ #include "src/r4_bridge.h"
+ #include "src/r4_replay_data.h"
+ #include "src/a1_capture_io.hpp"
++#include "src/tinyml_shadow.h"
+ 
+ using namespace a3::mg1;
+ 
+@@ -248,6 +249,22 @@
+     const uint32_t us = micros() - us0; if (us > obs_us_max) obs_us_max = us;
+ }
+ 
++// TinyML v0.1 SHADOW: USB only, no writes to input, result, engine or MG/1.
++static uint32_t tinyml_windows = 0, tinyml_lost = 0;
++static void tinyml_log(const char* source, uint32_t win, const R4Input& in) {
++    const uint32_t t0 = micros();
++    const int decision = tinyml_shadow_eval(&in);
++    const uint32_t us = micros() - t0;
++    ++tinyml_windows;
++    char row[160];
++    const int n = snprintf(row, sizeof row, "#TML,%s,%lu,%d,%.3f,%lu,%lu,%lu\n",
++        source, (unsigned long)win, decision, in.rpm_mean, (unsigned long)us,
++        (unsigned long)tinyml_windows, (unsigned long)tinyml_lost);
++    // Preserve space for another full observation and original high priority logs.
++    if (n > 0 && size_t(n) < sizeof row && out_free() >= kLogReserve + kObsBytesMax + size_t(n))
++        out_push(row, size_t(n));
++    else ++tinyml_lost;
++}
+ // ---------------- LIVE: real MPU6050 window + Board B telemetry ----------------
+ static void live_window() {
+     const uint32_t now = millis();
+@@ -272,6 +289,7 @@
+     const uint32_t telemetry_seq = c.n_valid ? c.telemetry_seq : UINT32_MAX;
+     const int pub = publish(telemetry_seq);
+     emit_obs(a2_window_id, temporal_id, c, t0, t1, now, pub, telemetry_seq);   // CR-H6-01: only after the diagnosis went out
++    tinyml_log("LIVE", a2_window_id, input);
+     ++a2_window_id;
+ }
+ 
+@@ -307,6 +325,7 @@
+     // Wire identity: the live Board B session; reference the newest telemetry if <= 1200 ms old.
+     const r4::TelemetryRecord* t = mg_link->latest();
+     publish(t && millis() - t->received_ms <= 1200u ? t->seq : UINT32_MAX);
++    tinyml_log(mode == Mode::ReplayLoose ? "REPLAY_LOOSE" : "REPLAY_NORMAL", a2_window_id, input);
+     ++a2_window_id;
+     if (++replay_index >= seq.count) {
+         // Never go silent mid-demo (A3 diagnosis freshness 1500 ms): loose -> normal loop; normal loops.
+@@ -342,6 +361,12 @@
+     log_line("A1,OBSQ,obs_windows=%lu,obs_lost_windows=%lu,obs_lost_tel=%lu,lost_logs=%lu,ring=%lu,ring_peak=%lu,obs_bytes_max=%lu,obs_us_max=%lu,usb_tx_buffer=%d\n",
+              (unsigned long)obs_windows, (unsigned long)obs_lost_windows, (unsigned long)obs_lost_tel, (unsigned long)lost_logs,
+              (unsigned long)kOutSize, (unsigned long)out_peak, (unsigned long)obs_bytes_max_seen, (unsigned long)obs_us_max, int(usb_tx_buffer));
++    char tml_status[100];
++    const int tml_n = snprintf(tml_status,sizeof tml_status,"#TMLSTAT,windows=%lu,lost=%lu\n",
++        (unsigned long)tinyml_windows,(unsigned long)tinyml_lost);
++    if (tml_n > 0 && size_t(tml_n) < sizeof tml_status && out_free() >= kLogReserve + kObsBytesMax + size_t(tml_n))
++        out_push(tml_status,size_t(tml_n));
++
+ }
+ 
+ void setup() {
+@@ -356,6 +381,7 @@
+     const bool have_mpu = mpu.begin(Wire, PIN_SDA, PIN_SCL);
+     log_line("A2,BOOT,Board A R4.8-candidate (R4.7-OBS-candidate+CR-H6-02+R35e-Y1y),boot=%lu,primary=R35d-method/R35e-Y1y,profiles=%d,commands: l LIVE / r REPLAY normal / a REPLAY loose / x IDLE / i status / v verbose\n",
+              (unsigned long)boot, R4_PROFILE_COUNT);
++    log_line("#TMLBOOT,v0.1,SHADOW_ONLY,PWM90_436.57RPM,NO_MG1\n");
+     log_line("A1,OBSBOOT,usb_baud=500000,usb_tx_buffer=%d,out_ring=%lu,obs_bytes_max=%lu\n", int(usb_tx_buffer), (unsigned long)kOutSize, (unsigned long)kObsBytesMax);
+     log_line("A2,BOOT,profile_sha=%.16s...,mpu=%s,replay_windows=%lu+%lu\n", r4_source_sha256_r35d_profiles,
+              have_mpu ? "ok" : "absent", (unsigned long)r4_replay_sequences[0].count, (unsigned long)r4_replay_sequences[1].count);

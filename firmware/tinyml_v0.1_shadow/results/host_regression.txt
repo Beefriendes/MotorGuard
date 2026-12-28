@@ -1,0 +1,21 @@
+normal600: BoardB_events + TX identical PASS
+anomaly450: BoardB_events + TX identical PASS
+constant600: BoardB_events + TX identical PASS
+constant450: BoardB_events + TX identical PASS
+usb57600: BoardB_events + TX identical PASS
+usb19200: BoardB_events + TX identical PASS
+replay_normal: BoardB_events + TX identical PASS
+A2,REPLAY_DONE,normal,windows=51,board_vs_pc_decision_match=51,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+A2,REPLAY_DONE,normal,windows=51,board_vs_pc_decision_match=51,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+replay_loose: BoardB_events + TX identical PASS
+A2,REPLAY_DONE,loose,windows=55,board_vs_pc_decision_match=55,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+A2,REPLAY_DONE,normal,windows=51,board_vs_pc_decision_match=51,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+anomaly450_shadow_usb {('LIVE', 3): 1, ('REPLAY_NORMAL', 4): 30, ('LIVE', 4): 7, ('LIVE', 2): 3} last_lost= 0
+constant450_shadow_usb {('LIVE', 3): 1, ('REPLAY_NORMAL', 4): 30, ('LIVE', 4): 7, ('LIVE', 2): 3} last_lost= 0
+constant600_shadow_usb {('LIVE', 3): 4, ('REPLAY_NORMAL', 4): 30, ('LIVE', 4): 27} last_lost= 0
+normal600_shadow_usb {('LIVE', 3): 4, ('REPLAY_NORMAL', 4): 30, ('LIVE', 4): 27} last_lost= 0
+replay_loose_shadow_usb {('LIVE', 3): 1, ('REPLAY_LOOSE', 1): 55, ('REPLAY_NORMAL', 4): 80} last_lost= 0
+replay_normal_shadow_usb {('LIVE', 3): 1, ('REPLAY_NORMAL', 4): 135} last_lost= 0
+usb19200_shadow_usb {('LIVE', 3): 1, ('REPLAY_NORMAL', 4): 30, ('LIVE', 4): 10} last_lost= 0
+usb57600_shadow_usb {('LIVE', 3): 1, ('REPLAY_NORMAL', 4): 30, ('LIVE', 4): 16} last_lost= 0
+REGRESSION PASS

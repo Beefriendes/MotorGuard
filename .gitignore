@@ -1,0 +1,19 @@
+# 影片與壓縮檔不放進 repo
+*.mp4
+*.mov
+*.zip
+demo/ov/
+
+# Python / 編譯產物
+__pycache__/
+*.pyc
+build/
+*.o
+*.bin
+*.elf
+
+# 編輯器與系統檔
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

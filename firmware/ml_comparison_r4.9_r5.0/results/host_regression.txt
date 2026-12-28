@@ -1,0 +1,45 @@
+normal600 / R49_ML: Board B events and TX identical PASS
+normal600 / R50_Hybrid: Board B events and TX identical PASS
+anomaly450 / R49_ML: Board B events and TX identical PASS
+anomaly450 / R50_Hybrid: Board B events and TX identical PASS
+constant600 / R49_ML: Board B events and TX identical PASS
+constant600 / R50_Hybrid: Board B events and TX identical PASS
+constant450 / R49_ML: Board B events and TX identical PASS
+constant450 / R50_Hybrid: Board B events and TX identical PASS
+usb57600 / R49_ML: Board B events and TX identical PASS
+usb57600 / R50_Hybrid: Board B events and TX identical PASS
+usb19200 / R49_ML: Board B events and TX identical PASS
+usb19200 / R50_Hybrid: Board B events and TX identical PASS
+vib280 / R49_ML: Board B events and TX identical PASS
+vib280 / R50_Hybrid: Board B events and TX identical PASS
+replay_normal / R49_ML: Board B events and TX identical PASS
+A2,REPLAY_DONE,normal,windows=51,board_vs_pc_decision_match=51,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+A2,REPLAY_DONE,normal,windows=51,board_vs_pc_decision_match=51,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+replay_normal / R50_Hybrid: Board B events and TX identical PASS
+A2,REPLAY_DONE,normal,windows=51,board_vs_pc_decision_match=51,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+A2,REPLAY_DONE,normal,windows=51,board_vs_pc_decision_match=51,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+replay_loose / R49_ML: Board B events and TX identical PASS
+A2,REPLAY_DONE,loose,windows=55,board_vs_pc_decision_match=55,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+A2,REPLAY_DONE,normal,windows=51,board_vs_pc_decision_match=51,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+replay_loose / R50_Hybrid: Board B events and TX identical PASS
+A2,REPLAY_DONE,loose,windows=55,board_vs_pc_decision_match=55,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+A2,REPLAY_DONE,normal,windows=51,board_vs_pc_decision_match=51,diff=0,max_feature_rel_diff=0 -> REPLAY_NORMAL loop
+anomaly450_R49_ML_usb ML shadow rows: 11 severity counts: {'255': 7, '0': 4}
+constant450_R49_ML_usb ML shadow rows: 11 severity counts: {'255': 7, '0': 4}
+constant600_R49_ML_usb ML shadow rows: 31 severity counts: {'255': 4, '0': 27}
+normal600_R49_ML_usb ML shadow rows: 31 severity counts: {'255': 4, '0': 27}
+replay_loose_R49_ML_usb ML shadow rows: 1 severity counts: {'255': 1}
+replay_normal_R49_ML_usb ML shadow rows: 1 severity counts: {'255': 1}
+usb19200_R49_ML_usb ML shadow rows: 11 severity counts: {'255': 1, '0': 10}
+usb57600_R49_ML_usb ML shadow rows: 17 severity counts: {'255': 1, '0': 16}
+vib280_R49_ML_usb ML shadow rows: 11 severity counts: {'255': 7, '1': 2, '2': 2}
+anomaly450_R50_Hybrid_usb ML shadow rows: 11 severity counts: {'255': 7, '0': 4}
+constant450_R50_Hybrid_usb ML shadow rows: 11 severity counts: {'255': 7, '0': 4}
+constant600_R50_Hybrid_usb ML shadow rows: 31 severity counts: {'255': 4, '0': 27}
+normal600_R50_Hybrid_usb ML shadow rows: 31 severity counts: {'255': 4, '0': 27}
+replay_loose_R50_Hybrid_usb ML shadow rows: 1 severity counts: {'255': 1}
+replay_normal_R50_Hybrid_usb ML shadow rows: 1 severity counts: {'255': 1}
+usb19200_R50_Hybrid_usb ML shadow rows: 11 severity counts: {'255': 1, '0': 10}
+usb57600_R50_Hybrid_usb ML shadow rows: 17 severity counts: {'255': 1, '0': 16}
+vib280_R50_Hybrid_usb ML shadow rows: 11 severity counts: {'255': 7, '1': 2, '2': 2}
+PASS 18/18 firmware comparisons

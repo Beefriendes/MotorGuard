@@ -1,0 +1,15 @@
+C vs sklearn parity: 392 / 392 PASS
+bad_quality PASS 2
+short_window PASS 2
+gap PASS 2
+telemetry PASS 2
+fs PASS 2
+idle PASS 3
+fault PASS 3
+H6_normal_279 PASS 4
+H6_derate_203 PASS 4
+unstable PASS 4
+missing_range PASS 4
+missing_features PASS 5
+nan_feature PASS
+Shadow eligibility: 14 / 14 PASS

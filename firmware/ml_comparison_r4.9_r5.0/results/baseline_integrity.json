@@ -1,0 +1,22 @@
+{
+  "BoardA_R49_ML": {
+    "frozen_non_ino_files_sha256_equal": 30,
+    "original_publish_function_byte_equal": true,
+    "new_files": [
+      "src/ml49.c",
+      "src/ml49_tree.h",
+      "src/ml49.h"
+    ]
+  },
+  "BoardA_R50_Hybrid": {
+    "frozen_non_ino_files_sha256_equal": 30,
+    "original_publish_function_byte_equal": true,
+    "new_files": [
+      "src/hybrid50.c",
+      "src/hybrid50.h",
+      "src/ml49.c",
+      "src/ml49_tree.h",
+      "src/ml49.h"
+    ]
+  }
+}

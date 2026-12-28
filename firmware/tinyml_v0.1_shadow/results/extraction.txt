@@ -1,0 +1,20 @@
+split    run             label
+holdout  loose_d900_r3   1        55
+         normal_d900_r3  0        58
+train    loose_d900_r2   1        58
+         loose_d900_r4   1        47
+         normal_d900_r1  0        58
+         normal_d900_r2  0        58
+         normal_d900_r4  0        58
+dtype: int64
+run             reason                            
+loose_d900_r2   no_context                             1
+loose_d900_r3   bad_quality                            1
+                no_context                             1
+loose_d900_r4   known_or_suspected_FIFO_corruption    11
+                no_context                             1
+normal_d900_r1  no_context                             1
+normal_d900_r2  no_context                             1
+normal_d900_r3  no_context                             1
+normal_d900_r4  no_context                             1
+dtype: int64

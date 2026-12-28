@@ -1,0 +1,17 @@
+rms_z VIB Rule 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+rms_z VIB ML 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+rms_z VIB OR 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+rms_z VIB Conditional 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+rms_z VIB2 Rule 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+rms_z VIB2 ML 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+rms_z VIB2 OR 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+rms_z VIB2 Conditional 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+all18 VIB Rule 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+all18 VIB ML 1011-1122 expected_NO_DERATE PASS H6B no_derate reason=0 trial_ms=6168 derated_scans=0 
+all18 VIB OR 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+all18 VIB Conditional 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+all18 VIB2 Rule 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+all18 VIB2 ML 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+all18 VIB2 OR 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+all18 VIB2 Conditional 1122-1122 expected_DERATE PASS H6B comparison reason=256 trial_ms=7340 derated_scans=2560 
+PASS 16/16 actual Board B HOST sequence-route checks; not real actuation

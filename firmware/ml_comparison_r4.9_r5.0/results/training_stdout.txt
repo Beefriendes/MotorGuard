@@ -1,0 +1,26 @@
+ family train holdout      method   n  tn  fp  fn  tp  normal_rate  recall  sev2  derate_requests_proxy_runs
+  all18   VIB    VIB2        Rule 130 121   5   0   4     0.960317    1.00     2                           1
+  all18   VIB    VIB2          ML 130 118   8   0   4     0.936508    1.00     2                           1
+  all18   VIB    VIB2          OR 130 114  12   0   4     0.904762    1.00     2                           1
+  all18   VIB    VIB2 Conditional 130 118   8   0   4     0.936508    1.00     2                           1
+  all18  VIB2     VIB        Rule 130 121   5   0   4     0.960317    1.00     2                           1
+  all18  VIB2     VIB          ML 130 126   0   1   3     1.000000    0.75     0                           0
+  all18  VIB2     VIB          OR 130 121   5   0   4     0.960317    1.00     2                           1
+  all18  VIB2     VIB Conditional 130 126   0   0   4     1.000000    1.00     2                           1
+  rms_z   VIB    VIB2        Rule 130 121   5   0   4     0.960317    1.00     2                           1
+  rms_z   VIB    VIB2          ML 130 126   0   0   4     1.000000    1.00     2                           1
+  rms_z   VIB    VIB2          OR 130 121   5   0   4     0.960317    1.00     2                           1
+  rms_z   VIB    VIB2 Conditional 130 126   0   0   4     1.000000    1.00     2                           1
+  rms_z  VIB2     VIB        Rule 130 121   5   0   4     0.960317    1.00     2                           1
+  rms_z  VIB2     VIB          ML 130 126   0   0   4     1.000000    1.00     2                           1
+  rms_z  VIB2     VIB          OR 130 121   5   0   4     0.960317    1.00     2                           1
+  rms_z  VIB2     VIB Conditional 130 126   0   0   4     1.000000    1.00     2                           1
+rms_xyz   VIB    VIB2        Rule 130 121   5   0   4     0.960317    1.00     2                           1
+rms_xyz   VIB    VIB2          ML 130 126   0   0   4     1.000000    1.00     2                           1
+rms_xyz   VIB    VIB2          OR 130 121   5   0   4     0.960317    1.00     2                           1
+rms_xyz   VIB    VIB2 Conditional 130 126   0   0   4     1.000000    1.00     2                           1
+rms_xyz  VIB2     VIB        Rule 130 121   5   0   4     0.960317    1.00     2                           1
+rms_xyz  VIB2     VIB          ML 130 126   0   0   4     1.000000    1.00     2                           1
+rms_xyz  VIB2     VIB          OR 130 121   5   0   4     0.960317    1.00     2                           1
+rms_xyz  VIB2     VIB Conditional 130 126   0   0   4     1.000000    1.00     2                           1
+refit threshold 0.4326140135526657

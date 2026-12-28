@@ -1,0 +1,50 @@
+{
+  "sklearn": "1.8.0",
+  "model": "RMS-Z decision stump",
+  "feature_index": 2,
+  "threshold": 0.4326140135526657,
+  "normal_train": 146,
+  "vib_train": 8,
+  "normal_excluded": 9,
+  "training_all_positive_run_count": 2,
+  "selection": "exploratory; both stimulus runs seen; no blind final holdout",
+  "tree": "|--- rms_z <= 0.432614013553\n|   |--- class: 0\n|--- rms_z >  0.432614013553\n|   |--- class: 1\n",
+  "fold_trees": [
+    {
+      "family": "all18",
+      "train": "VIB",
+      "test": "VIB2",
+      "tree": "|--- f2_1x_fraction_x <= 0.441194236\n|   |--- class: 0\n|--- f2_1x_fraction_x >  0.441194236\n|   |--- class: 1\n"
+    },
+    {
+      "family": "all18",
+      "train": "VIB2",
+      "test": "VIB",
+      "tree": "|--- f2_1x_fraction_z <= 0.960207671\n|   |--- class: 0\n|--- f2_1x_fraction_z >  0.960207671\n|   |--- class: 1\n"
+    },
+    {
+      "family": "rms_z",
+      "train": "VIB",
+      "test": "VIB2",
+      "tree": "|--- rms_z <= 0.432614014\n|   |--- class: 0\n|--- rms_z >  0.432614014\n|   |--- class: 1\n"
+    },
+    {
+      "family": "rms_z",
+      "train": "VIB2",
+      "test": "VIB",
+      "tree": "|--- rms_z <= 0.484729424\n|   |--- class: 0\n|--- rms_z >  0.484729424\n|   |--- class: 1\n"
+    },
+    {
+      "family": "rms_xyz",
+      "train": "VIB",
+      "test": "VIB2",
+      "tree": "|--- rms_y <= 0.034981579\n|   |--- class: 1\n|--- rms_y >  0.034981579\n|   |--- class: 0\n"
+    },
+    {
+      "family": "rms_xyz",
+      "train": "VIB2",
+      "test": "VIB",
+      "tree": "|--- rms_y <= 0.034974437\n|   |--- class: 1\n|--- rms_y >  0.034974437\n|   |--- class: 0\n"
+    }
+  ]
+}

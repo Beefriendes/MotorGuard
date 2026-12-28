@@ -1,0 +1,5 @@
+ML gate + model C parity 403 / 403
+Rule original trace severity parity 403 / 403
+C temporal and both fusion policies parity 403 / 403
+Injected quality/domain/sequence cases 19 / 19 ; 95 / 95 window assertions
+PASS; no firmware publication paths exercised by this test

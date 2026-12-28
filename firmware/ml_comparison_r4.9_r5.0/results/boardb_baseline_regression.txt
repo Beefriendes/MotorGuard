@@ -1,0 +1,21 @@
+PASS H6b compile-time release HOLD
+TRACK recovery qualified_ms=1536 mean=203.857 min=202.857 max=204.286 final_duty=439
+PASS H6B recovery reason=0 trial_ms=9805 derated_scans=5537
+TRACK hw_recovery qualified_ms=2048 mean=203.429 min=202.857 max=204.286 final_duty=450
+PASS H6B hw_recovery reason=0 trial_ms=10317 derated_scans=6049
+PASS H6B persistent reason=256 trial_ms=5804 derated_scans=1536
+PASS H6B severe_normal reason=128 trial_ms=3244 derated_scans=0
+PASS H6B severe_low reason=128 trial_ms=4780 derated_scans=512
+PASS H6B strict_blackout reason=16 trial_ms=5768 derated_scans=1500
+PASS H6B heartbeat reason=8 trial_ms=4760 derated_scans=492
+PASS H6B supply reason=1 trial_ms=4310 derated_scans=42
+PASS H6B overcurrent reason=1 trial_ms=4310 derated_scans=42
+PASS H6B stop reason=0 trial_ms=4269 derated_scans=1
+PASS H6B low_unreachable reason=16384 trial_ms=8268 derated_scans=4000
+PASS H6B old_ref reason=16 trial_ms=6792 derated_scans=2524
+PASS H6B repeat_ref reason=16 trial_ms=7816 derated_scans=3548
+PASS H6B isolated_warning reason=0 trial_ms=4269 derated_scans=0
+PASS H6B startup_timeout reason=32 trial_ms=2500 derated_scans=0
+TRACK deadline qualified_ms=1536 mean=203.857 min=202.857 max=204.286 final_duty=439
+PASS H6B deadline reason=4097 trial_ms=24000 derated_scans=19732
+SUMMARY 16 /16 failed= []

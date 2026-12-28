@@ -1,0 +1,80 @@
+{
+  "sklearn": "1.8.0",
+  "train": {
+    "n": 279,
+    "tn": 141,
+    "fp": 33,
+    "fn": 4,
+    "tp": 101,
+    "accuracy": 0.8673835125448028,
+    "balanced_accuracy": 0.8861247947454844,
+    "precision": 0.753731343283582,
+    "recall": 0.9619047619047619,
+    "specificity": 0.8103448275862069
+  },
+  "holdout": {
+    "n": 113,
+    "tn": 58,
+    "fp": 0,
+    "fn": 0,
+    "tp": 55,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0
+  },
+  "holdout_by_run": {
+    "loose_d900_r3": {
+      "n": 55,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 55,
+      "accuracy": 1.0,
+      "balanced_accuracy": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": null
+    },
+    "normal_d900_r3": {
+      "n": 58,
+      "tn": 58,
+      "fp": 0,
+      "fn": 0,
+      "tp": 0,
+      "accuracy": 1.0,
+      "balanced_accuracy": null,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0
+    }
+  },
+  "nodes": 3,
+  "depth": 1,
+  "leaves": 2,
+  "selected_depth": 1,
+  "selected_min_samples_leaf": 10,
+  "train_cv_mean": 0.8706896551724138,
+  "train_cv_min": 0.7413793103448276,
+  "feature_names": [
+    "rms_x",
+    "rms_y",
+    "rms_z",
+    "peak_x",
+    "peak_y",
+    "peak_z",
+    "cf_x",
+    "cf_y",
+    "cf_z",
+    "kurt_x",
+    "kurt_y",
+    "kurt_z",
+    "f1_high_x",
+    "f1_high_y",
+    "f1_high_z",
+    "f2_1x_x",
+    "f2_1x_y",
+    "f2_1x_z"
+  ]
+}
