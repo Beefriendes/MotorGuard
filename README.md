@@ -82,7 +82,7 @@ python tools/pc_logging/mg_dual_term.py --a COM4 --b COM8 --baud-a 500000 --baud
 ## 期末報告
 
 - [純 LLM 生成版](docs/reports/MotorGuard_LLM.pdf)
-- [MIAT 方法論＋LLM 協作版](docs/reports/MotorGuard_MIAT_LLM.pdf)（第 7 章為兩種方法的比較）
+- [MIAT 方法論＋LLM 協作版](docs/reports/MotorGuard_MIAT_LLM.pdf)（第 7 章為純 LLM 生成與 MIAT 方法論＋LLM 協作的比較）
 
 ## 主要結果（詳見 `docs/reports/`）
 
