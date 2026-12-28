@@ -59,6 +59,26 @@ python tools/pc_logging/mg_dual_term.py --a COM4 --b COM8 --baud-a 500000 --baud
 ```
 同時記錄兩塊板子的輸出。常用指令：`a r`（Board A 用預錄正常資料啟動）、`a l`（切換成即時感測）、`b e`／`b s`（Board B 準備／啟動馬達）、`x`（停止）、`q`（離開）。
 
+## 測試結果圖
+
+所有圖都由實機 log 產生，說明與重新產生方式見 [`docs/figures/`](docs/figures/)。
+
+**PI 轉速控制**：啟動後約 1.5 s 升到 270 rpm 以上，之後穩定在目標 279.7 rpm 附近，直到 24 s 試運轉結束自動停機。
+
+![PI 轉速控制](docs/figures/01_pi_speed_control.png)
+
+**減速（降載）測試**：手機鬧鐘震動使 Z 軸振動升高，Board A 判定警告後，Board B 自動降速到約 203 rpm；異常持續，再保護停機。
+
+![減速測試](docs/figures/02_derate_test.png)
+
+**三軸感測器測試**：同樣 280 rpm 下，手機震動時 Z 軸振動明顯高於正常運轉，X 軸略升，Y 軸反而略低。
+
+![三軸感測器測試](docs/figures/03_triaxial_sensor_test.png)
+
+**Board A 即時性**：每個分析窗的特徵計算＋診斷約 95 ms，只占每窗可用時間（約 511 ms）的 1/5。
+
+![Board A 即時性](docs/figures/04_board_a_timing.png)
+
 ## 主要結果（詳見 `docs/reports/`）
 
 ![Demo 截圖：異常振動、降載與停機](docs/images/demo_overlay.jpg)
