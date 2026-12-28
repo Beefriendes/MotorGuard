@@ -174,25 +174,36 @@ note(fig, "每點為一個 512 點分析窗，橫線為中位數。正常：6 �
 save(fig, "03_triaxial_sensor_test.png")
 
 # ---------------------------------------------------------------- 04 Board A timing
-pus = []
-for name in ("MVP_H6b_LIVE_20261225.log", "MVP_H6b_VIB_20261225.log", "MVP_H6b_VIB2_20261225.log"):
-    for l in read(name):
-        m = RE_LIVE.search(l)
-        if m: pus.append(int(m[4]) / 1000)
-fs = []
-for name in ("MVP_H6b_LIVE_20261225.log", "MVP_H6b_VIB_20261225.log", "MVP_H6b_VIB2_20261225.log"):
-    for l in read(name):
+# Two explicitly defined sets (same as Common Facts v2.1 E15):
+#  all  = every A2,LIVE line with proc_us in the three logs (includes idle and post-stop windows)
+#  run  = lines between PC START and first Board B FAULT: H6b L6168-7053, VIB L5306-5663, VIB2 L4193-4559
+RUN_SEG = {"MVP_H6b_LIVE_20261225.log": (6168, 7053), "MVP_H6b_VIB_20261225.log": (5306, 5663),
+           "MVP_H6b_VIB2_20261225.log": (4193, 4559)}
+RE_PUS = re.compile(r"A2,LIVE.*proc_us=(\d+)")
+p_all, p_run, fs = [], [], []
+for name, (a0, a1) in RUN_SEG.items():
+    for i, l in enumerate(read(name), 1):
+        m = RE_PUS.search(l)
+        if m:
+            v = int(m[1]) / 1000; p_all.append(v)
+            if a0 <= i <= a1: p_run.append(v)
         m = re.search(r"A2,STATUS2,.*?fs=([\d.]+).*?proc_us_max=(\d+)", l)
         if m: fs.append((float(m[1]), int(m[2]) / 1000))
-pus = np.array(pus); fsv = np.array([f for f, _ in fs]); pmax = max(p for _, p in fs)
+p_all = np.array(p_all); p_run = np.array(p_run)
+fsv = np.array([f for f, _ in fs]); pmax = max(p for _, p in fs)
 period = 512 / fsv.mean() * 1000
-fig, ax = plt.subplots(figsize=(10, 2.8))
-ax.barh(0, period, color=NEUTRAL, height=0.5, edgecolor="#c8c8c8")
-ax.barh(0, np.median(pus), color=CX, height=0.5)
-ax.text(np.median(pus) + 6, 0, f"特徵計算＋診斷：中位數 {np.median(pus):.1f} ms，最大 {pmax:.1f} ms", va="center", fontsize=10, color=TXT)
-ax.text(period - 6, 0.38, f"每窗可用時間 {period:.0f} ms（512 點 ÷ {fsv.mean():.1f} Hz）", ha="right", fontsize=10, color=TXT)
-ax.set_yticks([]); ax.set_xlim(0, period * 1.02); ax.set_ylim(-0.5, 0.65); ax.set_xlabel("毫秒（ms）")
-ax.set_title(f"Board A 即時性：每個分析窗的處理時間（{len(pus)} 窗）")
-fig.tight_layout(rect=(0, 0.08, 1, 1))
-note(fig, "資料：H6b LIVE、VIB、VIB2 三份 log 的 A2,LIVE proc_us 與 A2,STATUS2 fs／proc_us_max。處理時間約占每窗的 1/5；感測器 FIFO 溢位（mpu_ovf）全程為 0。")
+fig, ax = plt.subplots(figsize=(10, 3.4))
+rows = [(f"運轉時段（{len(p_run)} 筆）", np.median(p_run), f"中位數 {np.median(p_run):.1f} ms，最大 {p_run.max():.1f} ms"),
+        (f"三份 Log 全部（{len(p_all)} 筆）", np.median(p_all), f"中位數 {np.median(p_all):.1f} ms（含靜止與停機後）")]
+for i, (lab, med, txt) in enumerate(rows):
+    y = 1 - i
+    ax.barh(y, period, color=NEUTRAL, height=0.5, edgecolor="#c8c8c8")
+    ax.barh(y, med, color=CX, height=0.5)
+    ax.text(med + 6, y, txt, va="center", fontsize=10, color=TXT)
+ax.set_yticks([1, 0]); ax.set_yticklabels([r[0] for r in rows])
+ax.text(period - 6, 1.42, f"每窗可用時間約 {period:.0f} ms（512 點 ÷ {fsv.mean():.1f} Hz）", ha="right", fontsize=10, color=TXT)
+ax.set_xlim(0, period * 1.02); ax.set_ylim(-0.5, 1.7); ax.set_xlabel("毫秒（ms）"); ax.grid(axis="y", visible=False)
+ax.set_title("Board A 即時性：每窗特徵計算＋診斷的處理時間")
+fig.tight_layout(rect=(0, 0.1, 1, 1))
+note(fig, f"資料：H6b LIVE、VIB、VIB2 的 A2,LIVE proc_us。運轉時段＝各次 PC 送 START 至 Board B 首見 FAULT。{len(fs)} 筆 STATUS2 的 proc_us_max 最高 {pmax:.1f} ms，\nmpu_ovf 全為 0。只計 r4b_process 執行時間，不含擷取整窗、傳輸與機械反應；觀測最大值不是最壞時間保證。")
 save(fig, "04_board_a_timing.png")
