@@ -20,7 +20,7 @@ Demo 影片：https://youtu.be/14h_Qk_7Thc
 
 | 模組 | 負責內容 |
 |---|---|
-| A1 感測取樣 | MPU6050 讀取與取樣品質、Board A 韌體整合、PC 記錄工具、實機測試與資料收集、TinyML 板端部署 |
+| A1 感測取樣 | MPU6050 讀取與取樣品質、PC 記錄工具、實機測試與資料收集 |
 | A2 特徵與診斷 | 19 項振動特徵、規則式診斷方法與正常範圍 Profile 建模、誤報改善 |
 | A3 控制與保護 | Board B 轉速控制、狀態機、降載與停機保護、雙板通訊協定、系統整合審查與期末報告 |
 
@@ -34,7 +34,7 @@ firmware/   韌體原始碼（Arduino IDE 專案）
   ml_comparison_r4.9_r5.0/ 規則式 vs TinyML vs 混合診斷的比較版
 tools/      PC 端工具：雙板記錄工具 mg_dual_term.py 等
 logs/       2026-12-25 實機測試原始 log（附說明與 SHA256）
-docs/       期末報告、診斷比較報告、整理過的資料
+docs/       期末報告（純 LLM 版、MIAT＋LLM 協作版）、診斷比較報告、整理過的資料
 demo/       Demo 影片說明與三軸振動曲線疊圖程式
 ```
 
@@ -78,6 +78,11 @@ python tools/pc_logging/mg_dual_term.py --a COM4 --b COM8 --baud-a 500000 --baud
 **Board A 即時性**：每個分析窗的特徵計算＋診斷約 95 ms，只占每窗可用時間（約 511 ms）的 1/5。
 
 ![Board A 即時性](docs/figures/04_board_a_timing.png)
+
+## 期末報告
+
+- [純 LLM 生成版](docs/reports/MotorGuard_LLM.pdf)
+- [MIAT 方法論＋LLM 協作版](docs/reports/MotorGuard_MIAT_LLM.pdf)（第 7 章為兩種方法的比較）
 
 ## 主要結果（詳見 `docs/reports/`）
 
