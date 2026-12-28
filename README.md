@@ -13,7 +13,7 @@ Demo 影片：https://youtu.be/14h_Qk_7Thc
 | 模組 | 版本 | 位置 |
 |---|---|---|
 | Board A 正式診斷 | R4.8-candidate（R4.7-OBS + CR-H6-02 + R35e-Y1y），profile_sha `0564938dd76f57b6…` | `firmware/board_a_r4.8/` |
-| Board B 控制與保護 | A3 v0.2.8 Profile 7（Strict、Grace=0、ONE_SHOT） | `firmware/board_b_a3_v0.2.8/`（由 A3 放入） |
+| Board B 控制與保護 | A3 v0.2.8 Profile 7（Strict、Grace=0、ONE_SHOT）；repo 內為預設 LOCKED 原始碼 | `firmware/board_b_a3_v0.2.8/` |
 | TinyML 原型 | v0.1 Shadow（Decision Tree，只輸出 USB，不參與控制） | `firmware/tinyml_v0.1_shadow/` |
 | ML 比較版 | R4.9-ML、R5.0-Hybrid Shadow（只輸出 USB，不參與控制） | `firmware/ml_comparison_r4.9_r5.0/` |
 
